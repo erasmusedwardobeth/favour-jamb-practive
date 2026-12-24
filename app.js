@@ -1,6 +1,6 @@
 (()=>{
 const $=s=>document.querySelector(s), app=$("#app"), store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem("fjp_"+k))??d}catch{return d}},set:(k,v)=>localStorage.setItem("fjp_"+k,JSON.stringify(v))};
-let user=store.get("session",null),exam=store.get("activeExam",null),page=exam?"exam":location.hash==="#novel"?"novel":"home",reviewAttempt=null,timer=null;
+let user=store.get("session",null),exam=store.get("activeExam",null),page=exam?(exam.start?"exam":"instructions"):location.hash==="#novel"?"novel":"home",reviewAttempt=null,timer=null;
 const subjects=["English","Literature","Government","CRS","Civic Education"];
 const all=[...window.JAMB_QUESTIONS,...window.JAMB_NOVEL];
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
